@@ -3,9 +3,5 @@ import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-	plugins: [
-		// @ts-expect-error
-    tailwindcss(),
-    sveltekit(),
-  ],
+	plugins: [tailwindcss(), sveltekit()],
 });
