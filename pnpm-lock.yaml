@@ -11,6 +11,9 @@ importers:
       '@altr-ego-dev/zkp-artifacts':
         specifier: ^1.1.0
         version: 1.1.0
+      '@guildofweavers/genstark':
+        specifier: ^0.7.6
+        version: 0.7.6
       '@types/snarkjs':
         specifier: ^0.7.9
         version: 0.7.9

@@ -45,6 +45,7 @@
 	},
 	"dependencies": {
 		"@altr-ego-dev/zkp-artifacts": "^1.1.0",
+		"@guildofweavers/genstark": "^0.7.6",
 		"@types/snarkjs": "^0.7.9",
 		"dayjs": "^1.11.19",
 		"snarkjs": "^0.7.6"

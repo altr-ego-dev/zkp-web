@@ -5,13 +5,13 @@
   import { Label } from '$lib/components/ui/label';
   import * as RadioGroup from '$lib/components/ui/radio-group';
 	import { VerificationProtocol } from '$lib/enums/verification-protocol.enum';
-	import { generateSnarkProof } from '../lib/provers/snark';
+	import { generateSnarkProof } from '$lib/provers/snark';
   import DateOfBirthPicker from '$lib/components/ui/date-of-birth-picker/date-of-birth-picker.svelte';
   import { CalendarDate } from '@internationalized/date';
   import { today, getLocalTimeZone } from '@internationalized/date';
   import { toast } from 'svelte-sonner';
-	import type { VerificationResponseDto } from '../lib/dto/verification-response.dto';
-	import { VerificationFailReason } from '../lib/enums/verification-fail-reason.enum';
+	import type { VerificationResponseDto } from '$lib/dto/verification-response.dto';
+	import { VerificationFailReason } from '$lib/enums/verification-fail-reason.enum';
 
   let birthdate: CalendarDate = today(getLocalTimeZone());
   let protocol = VerificationProtocol.LEGACY;
@@ -32,9 +32,19 @@
       proof = result;
       return;
     }
+
+    if (protocol === VerificationProtocol.STARK) {
+      toast.error("Not implemented yet");
+      return;
+    }
   }
 
   async function verifyProof() {
+    if (protocol === VerificationProtocol.STARK) {
+      toast.error("Not implemented yet");
+      return;
+    }
+
     const url = `${PUBLIC_API_URL}/verify/${protocol}`;
 
     const response = await fetch(url, {
@@ -45,6 +55,7 @@
 
     const message: VerificationResponseDto = await response.json();
     const description = `Protocol: ${message.protocol.toUpperCase()}\nVerification time: ${message?.verificationTimeMs?.toFixed(3)} ms\nProof size: ${message.proofSizeBytes} b`;
+
     if (message.valid) {
       toast.success(
         `Proof verification successful.`,
