@@ -2,7 +2,6 @@
 	import Calendar from '$lib/components/ui/calendar/calendar.svelte';
 	import * as Popover from '$lib/components/ui/popover/index.js';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date';
 
@@ -13,7 +12,6 @@
 </script>
 
 <div class="flex flex-col gap-3">
-	<Label for="{id}-date" class="px-1">Date of birth</Label>
 	<Popover.Root bind:open>
 		<Popover.Trigger id="{id}-date">
 			{#snippet child({ props })}
