@@ -6,6 +6,7 @@
   import * as RadioGroup from '$lib/components/ui/radio-group';
 	import { VerificationProtocol } from '$lib/enums/verification-protocol.enum';
 	import { generateSnarkProof } from '$lib/provers/snark';
+	import { generateStarkProof } from '$lib/provers/stark';
   import DateOfBirthPicker from '$lib/components/ui/date-of-birth-picker/date-of-birth-picker.svelte';
   import { CalendarDate } from '@internationalized/date';
   import { today, getLocalTimeZone } from '@internationalized/date';
@@ -28,23 +29,17 @@
     }
 
     if (protocol === VerificationProtocol.SNARK) {
-      const result = await generateSnarkProof(birthdate);
-      proof = result;
+      proof = await generateSnarkProof(birthdate);
       return;
     }
 
     if (protocol === VerificationProtocol.STARK) {
-      toast.error("Not implemented yet");
+      proof = await generateStarkProof(birthdate);
       return;
     }
   }
 
   async function verifyProof() {
-    if (protocol === VerificationProtocol.STARK) {
-      toast.error("Not implemented yet");
-      return;
-    }
-
     const url = `${PUBLIC_API_URL}/verify/${protocol}`;
 
     const response = await fetch(url, {
