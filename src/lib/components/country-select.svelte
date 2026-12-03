@@ -5,7 +5,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Command from '$lib/components/ui/command';
 	import * as Popover from '$lib/components/ui/popover';
-	import { COUNTRIES, countryName } from '$lib/countries';
+	import { COUNTRIES, countryName } from '$lib/helpers/country.helper';
 	import { cn } from '$lib/utils';
 
 	// Searchable country picker (shadcn-svelte combobox). `value` is an ISO 3166-1 alpha-2 code.

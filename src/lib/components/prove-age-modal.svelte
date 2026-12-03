@@ -8,7 +8,7 @@
 	import * as RadioGroup from '$lib/components/ui/radio-group';
 	import { apiClient } from '$lib/api/api-client';
 	import { authStore } from '$lib/auth/auth.store.svelte';
-	import { countryName } from '$lib/countries';
+	import { countryName } from '$lib/helpers/country.helper';
 	import { generateSnarkProof } from '$lib/provers/snark';
 	import { generateStarkProof } from '$lib/provers/stark';
 	import { PROTOCOL_LABELS, VerificationProtocol } from '$lib/enums/verification-protocol.enum';
