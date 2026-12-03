@@ -48,6 +48,7 @@
 		"@guildofweavers/genstark": "^0.7.6",
 		"@types/snarkjs": "^0.7.9",
 		"dayjs": "^1.11.19",
+		"i18n-iso-countries": "^7.14.0",
 		"snarkjs": "^0.7.6"
 	}
 }
