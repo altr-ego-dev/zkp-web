@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
+	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import { CalendarDate, getLocalTimeZone, today } from '@internationalized/date';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
@@ -11,7 +11,10 @@
 	import { apiClient } from '$lib/api/api-client';
 	import { authService } from '$lib/auth/auth.service';
 	import { authStore } from '$lib/auth/auth.store.svelte';
-	import { PROTOCOL_LABELS } from '$lib/enums/verification-protocol.enum';
+	import { formatDateTime, protocolLabel } from '$lib/helpers/i18n.helper';
+	import { safeRedirectPath } from '$lib/helpers/redirect.helper';
+	import { VerificationProtocol } from '$lib/enums/verification-protocol.enum';
+	import { m } from '$lib/paraglide/messages';
 
 	// The layout only renders this page once the user is loaded.
 	const user = $derived(authStore.user!);
@@ -24,22 +27,21 @@
 		!!birthdate && birthdate.compare(today(getLocalTimeZone()).subtract({ years: 18 })) <= 0
 	);
 
+	// Set when the user came from an event page ("Prove you're of legal age"); checked, so it can
+	// only lead to a page of this app.
+	const backToEvent = $derived(safeRedirectPath(page.url.searchParams.get('redirect'), '') || null);
+
 	let modalOpen = $state(false);
 	let deleting = $state(false);
-
-	async function logout() {
-		await authService.logout();
-		await goto(resolve('/login'));
-	}
 
 	async function deleteProof() {
 		deleting = true;
 		try {
 			await apiClient.delete('/users/me/proof');
 			await authService.loadCurrentUser();
-			toast.success('Your proof was deleted.');
+			toast.success(m.dashboard_proof_deleted());
 		} catch (e) {
-			toast.error('Deleting the proof failed', { description: (e as Error).message });
+			toast.error(m.dashboard_delete_failed(), { description: (e as Error).message });
 		} finally {
 			deleting = false;
 		}
@@ -47,53 +49,65 @@
 </script>
 
 <div class="mx-auto grid max-w-2xl gap-6 p-6">
-	<header class="flex items-center justify-between gap-4">
-		<div>
-			<h1 class="text-2xl font-semibold">Hello, {user.firstName} {user.lastName}</h1>
-			<p class="text-sm text-muted-foreground">{user.email}</p>
-		</div>
-		<Button variant="outline" onclick={logout}>Log out</Button>
-	</header>
+	<div>
+		<h1 class="text-2xl font-semibold">
+			{m.dashboard_greeting({ name: `${user.firstName} ${user.lastName}` })}
+		</h1>
+		<p class="text-sm text-muted-foreground">{user.email}</p>
+	</div>
 
 	{#if !user.ageVerified}
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Your age is not proven yet</Card.Title>
-				<Card.Description>Prove that you are 18 or older to continue.</Card.Description>
+				<Card.Title>{m.dashboard_not_proven_title()}</Card.Title>
+				<Card.Description>{m.dashboard_not_proven_description()}</Card.Description>
 			</Card.Header>
 			<Card.Content class="grid gap-2">
-				<Label>Date of birth</Label>
+				<Label>{m.date_of_birth()}</Label>
 				<div class="flex flex-wrap items-center gap-3">
 					<DateOfBirthPicker bind:value={birthdate} />
-					<Button disabled={!isAdult} onclick={() => (modalOpen = true)}>Prove my age</Button>
+					<Button disabled={!isAdult} onclick={() => (modalOpen = true)}>
+						{m.dashboard_prove_age()}
+					</Button>
 				</div>
 				{#if birthdate && !isAdult}
-					<p class="text-xs text-destructive">You must be at least 18 years old.</p>
+					<p class="text-xs text-destructive">{m.dashboard_must_be_adult()}</p>
 				{/if}
 			</Card.Content>
 		</Card.Root>
 	{:else}
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Your age is proven</Card.Title>
+				<Card.Title>{m.dashboard_proven_title()}</Card.Title>
 				<Card.Description>
-					Protocol: {user.protocol ? PROTOCOL_LABELS[user.protocol] : '–'} · Verified
-					{user.verifiedAt ? new Date(user.verifiedAt).toLocaleString() : '–'}
+					{m.dashboard_proven_details({
+						protocol: user.protocol ? protocolLabel(user.protocol) : '–',
+						verifiedAt: user.verifiedAt ? formatDateTime(new Date(user.verifiedAt)) : '–'
+					})}
 				</Card.Description>
 			</Card.Header>
 			<Card.Content class="grid gap-2">
-				<p class="text-sm font-medium">What the server stores about your age</p>
+				<p class="text-sm font-medium">{m.dashboard_stored_title()}</p>
 				<pre
 					class="max-h-80 overflow-auto rounded-md bg-muted p-3 text-xs break-all whitespace-pre-wrap">{JSON.stringify(
 						user.proof,
 						null,
 						2
 					)}</pre>
+				{#if user.protocol && user.protocol !== VerificationProtocol.LEGACY}
+					<p class="text-xs text-muted-foreground">{m.dashboard_zk_note()}</p>
+				{/if}
 			</Card.Content>
-			<Card.Footer>
+			<Card.Footer class="flex flex-wrap justify-between gap-2">
 				<Button variant="destructive" disabled={deleting} onclick={deleteProof}>
-					{deleting ? 'Deleting…' : 'Delete proof'}
+					{deleting ? m.dashboard_deleting() : m.dashboard_delete_proof()}
 				</Button>
+				{#if backToEvent}
+					<Button href={backToEvent}>
+						<ArrowLeftIcon />
+						{m.dashboard_back_to_event()}
+					</Button>
+				{/if}
 			</Card.Footer>
 		</Card.Root>
 	{/if}

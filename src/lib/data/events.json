@@ -1,0 +1,80 @@
+[
+	{
+		"slug": "nocna-izmena-2027",
+		"name": "Nočna izmena 2027",
+		"date": "2027-06-12T22:00:00+02:00",
+		"location": "Ljubljana",
+		"priceEur": 25,
+		"description": {
+			"en": "An all-night drum & bass and dubstep party in a converted factory hall. Six DJs, two stages, doors open at 22:00.",
+			"sl": "Celonočna drum & bass in dubstep zabava v predelani tovarniški hali. Šest DJ-jev, dva odra, vrata se odprejo ob 22.00."
+		},
+		"imageUrl": "/images/events/nocna-izmena-2027.webp",
+		"imageSmUrl": "/images/events/nocna-izmena-2027-sm.webp"
+	},
+	{
+		"slug": "vrocina-2027",
+		"name": "Vročina 2027",
+		"date": "2027-07-16T18:00:00+02:00",
+		"location": "Maribor",
+		"priceEur": 49,
+		"description": {
+			"en": "Three days of electronic and pop music on the banks of the Drava. Food trucks, a chill-out zone and sunset sets every evening.",
+			"sl": "Tri dni elektronske in pop glasbe ob bregovih Drave. Kulinarični tovornjaki, cona za sprostitev in nastopi ob sončnem zahodu vsak večer."
+		},
+		"imageUrl": "/images/events/vrocina-2027.webp",
+		"imageSmUrl": "/images/events/vrocina-2027-sm.webp"
+	},
+	{
+		"slug": "sol-fest-2027",
+		"name": "Sol Fest 2027",
+		"date": "2027-08-06T19:00:00+02:00",
+		"location": "Koper",
+		"priceEur": 39,
+		"description": {
+			"en": "A beach festival by the sea: indie and alternative bands until midnight, then DJs until sunrise.",
+			"sl": "Festival na plaži ob morju: indie in alternativne skupine do polnoči, nato DJ-ji do sončnega vzhoda."
+		},
+		"imageUrl": "/images/events/sol-fest-2027.webp",
+		"imageSmUrl": "/images/events/sol-fest-2027-sm.webp"
+	},
+	{
+		"slug": "jazz-ob-jezeru-2027",
+		"name": "Jazz ob jezeru 2027",
+		"date": "2027-08-28T17:00:00+02:00",
+		"location": "Bled",
+		"priceEur": 59,
+		"description": {
+			"en": "An open-air evening of jazz, soul and electronic music by the lake, with a late-night cocktail bar.",
+			"sl": "Večer jazza, soula in elektronske glasbe na prostem ob jezeru, s koktajl barom do poznih ur."
+		},
+		"imageUrl": "/images/events/jazz-ob-jezeru-2027.webp",
+		"imageSmUrl": "/images/events/jazz-ob-jezeru-2027-sm.webp"
+	},
+	{
+		"slug": "rock-pod-hmeljem-2027",
+		"name": "Rock pod hmeljem 2027",
+		"date": "2027-09-04T16:00:00+02:00",
+		"location": "Žalec",
+		"priceEur": 29,
+		"description": {
+			"en": "Rock and punk bands among the hop fields, with tastings from local craft breweries.",
+			"sl": "Rock in punk skupine med hmeljišči, z degustacijo piv lokalnih obrtnih pivovarn."
+		},
+		"imageUrl": "/images/events/rock-pod-hmeljem-2027.webp",
+		"imageSmUrl": "/images/events/rock-pod-hmeljem-2027-sm.webp"
+	},
+	{
+		"slug": "brda-unplugged-2027",
+		"name": "Brda Unplugged 2027",
+		"date": "2027-09-18T15:00:00+02:00",
+		"location": "Brda",
+		"priceEur": 35,
+		"description": {
+			"en": "Wine tasting from local winemakers and live acoustic music among the vineyards. The ticket includes a tasting glass.",
+			"sl": "Degustacija vin lokalnih vinarjev in akustična glasba v živo med vinogradi. Vstopnica vključuje kozarec za degustacijo."
+		},
+		"imageUrl": "/images/events/brda-unplugged-2027.webp",
+		"imageSmUrl": "/images/events/brda-unplugged-2027-sm.webp"
+	}
+]

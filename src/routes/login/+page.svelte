@@ -1,11 +1,14 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { authService } from '$lib/auth/auth.service';
+	import { ApiError } from '$lib/api/api-client';
+	import { getRedirect, gotoRedirect, withRedirect } from '$lib/helpers/redirect.helper';
+	import { m } from '$lib/paraglide/messages';
 
 	let email = $state('');
 	let password = $state('');
@@ -13,42 +16,53 @@
 
 	const formValid = $derived(!!email && !!password);
 
+	// Switching to the register form keeps the way back (e.g. to the event page).
+	const registerHref = $derived(
+		page.url.searchParams.has('redirect')
+			? withRedirect(resolve('/register'), getRedirect(page.url))
+			: resolve('/register')
+	);
+
 	async function login(e: SubmitEvent) {
 		e.preventDefault();
 		if (!formValid) return;
 		submitting = true;
 		try {
 			await authService.login({ email, password });
-			await goto(resolve('/dashboard'));
+			await gotoRedirect(page.url);
 		} catch (err) {
-			toast.error('Login failed', { description: (err as Error).message });
+			const description =
+				err instanceof ApiError && err.status === 401
+					? m.error_invalid_credentials()
+					: (err as Error).message;
+			toast.error(m.login_failed(), { description });
 		} finally {
 			submitting = false;
 		}
 	}
 </script>
 
-<div class="flex min-h-screen items-center justify-center p-6">
+<div class="flex flex-1 items-center justify-center p-6">
 	<div class="grid w-full max-w-md gap-6">
 		<div class="grid gap-1">
-			<h1 class="text-2xl font-semibold">Log in</h1>
-			<p class="text-sm text-muted-foreground">Welcome back.</p>
+			<h1 class="text-2xl font-semibold">{m.login_title()}</h1>
+			<p class="text-sm text-muted-foreground">{m.login_subtitle()}</p>
 		</div>
 
 		<form class="grid gap-4" onsubmit={login}>
 			<div class="grid gap-2">
-				<Label for="email">Email</Label>
+				<Label for="email">{m.email()}</Label>
 				<Input
 					id="email"
 					type="email"
 					bind:value={email}
-					placeholder="jane@example.com"
+					placeholder={m.placeholder_email()}
 					autocomplete="email"
 				/>
 			</div>
 
 			<div class="grid gap-2">
-				<Label for="password">Password</Label>
+				<Label for="password">{m.password()}</Label>
 				<Input
 					id="password"
 					type="password"
@@ -58,13 +72,14 @@
 			</div>
 
 			<Button type="submit" class="w-full" disabled={!formValid || submitting}>
-				{submitting ? 'Logging in…' : 'Log in'}
+				{submitting ? m.login_submitting() : m.login_submit()}
 			</Button>
 		</form>
 
 		<p class="text-center text-sm text-muted-foreground">
-			No account yet? <a href={resolve('/register')} class="underline underline-offset-4"
-				>Register</a
+			{m.login_no_account()}
+			<Button variant="link" href={registerHref} class="h-auto p-0 text-foreground underline"
+				>{m.login_register_link()}</Button
 			>
 		</p>
 	</div>

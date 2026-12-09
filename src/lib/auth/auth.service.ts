@@ -28,15 +28,17 @@ export const authService = {
 	},
 
 	async loadCurrentUser() {
-		if (!tokenStorage.get()) {
-			authStore.setUser(null);
-			return;
-		}
 		try {
+			if (!tokenStorage.get()) {
+				authStore.setUser(null);
+				return;
+			}
 			authStore.setUser(await apiClient.get<UserDto>('/users/me'));
 		} catch {
 			tokenStorage.clear();
 			authStore.setUser(null);
+		} finally {
+			authStore.ready = true;
 		}
 	}
 };

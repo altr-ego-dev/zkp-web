@@ -3,6 +3,19 @@ import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { tokenStorage } from '$lib/auth/token-storage';
 import { authStore } from '$lib/auth/auth.store.svelte';
+import { withRedirect } from '$lib/helpers/redirect.helper';
+import { m } from '$lib/paraglide/messages';
+
+/** An error response from the API, with its HTTP status so callers can show their own message. */
+export class ApiError extends Error {
+	constructor(
+		readonly status: number,
+		message: string
+	) {
+		super(message);
+		this.name = 'ApiError';
+	}
+}
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 	const token = tokenStorage.get();
@@ -17,14 +30,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 	if (res.status === 401 && token) {
 		tokenStorage.clear();
 		authStore.setUser(null);
-		await goto(resolve('/login'));
-		throw new Error('Your session has expired. Please log in again.');
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- resolve() plus a query string
+		await goto(withRedirect(resolve('/login'), location.pathname + location.search));
+		throw new ApiError(401, m.error_session_expired());
 	}
 
 	if (!res.ok) {
 		const body = await res.json().catch(() => ({}));
 		const message = Array.isArray(body.message) ? body.message.join('\n') : body.message;
-		throw new Error(message ?? `Request failed: ${res.status}`);
+		throw new ApiError(res.status, message ?? m.error_request_failed({ status: res.status }));
 	}
 
 	if (res.status === 204) return undefined as T;

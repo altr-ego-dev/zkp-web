@@ -1,4 +1,5 @@
 node_modules
+/doc
 
 # Output
 .output
@@ -24,3 +25,7 @@ vite.config.ts.timestamp-*
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Paraglide (compiled messages)
+src/lib/paraglide
+project.inlang/cache
