@@ -167,8 +167,9 @@
 		<Dialog.Content class="flex h-[36rem] max-h-[calc(100dvh-2rem)] flex-col sm:max-w-2xl">
 			<Dialog.Header>
 				<Dialog.Title>{m.modal_title()}</Dialog.Title>
-				<Dialog.Description>
-					{m.modal_description()}
+				<Dialog.Description class="grid gap-1">
+					<span class="font-medium text-foreground">{m.modal_context()}</span>
+					<span>{m.modal_description()}</span>
 				</Dialog.Description>
 			</Dialog.Header>
 

@@ -3,6 +3,7 @@ import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { tokenStorage } from '$lib/auth/token-storage';
 import { authStore } from '$lib/auth/auth.store.svelte';
+import { withRedirect } from '$lib/helpers/redirect.helper';
 import { m } from '$lib/paraglide/messages';
 
 /** An error response from the API, with its HTTP status so callers can show their own message. */
@@ -29,7 +30,8 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 	if (res.status === 401 && token) {
 		tokenStorage.clear();
 		authStore.setUser(null);
-		await goto(resolve('/login'));
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- resolve() plus a query string
+		await goto(withRedirect(resolve('/login'), location.pathname + location.search));
 		throw new ApiError(401, m.error_session_expired());
 	}
 

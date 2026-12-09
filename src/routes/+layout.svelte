@@ -4,7 +4,7 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import { Toaster } from '$lib/components/ui/sonner';
 	import { authService } from '$lib/auth/auth.service';
-	import LanguageSwitch from '$lib/components/language-switch.svelte';
+	import SiteHeader from '$lib/components/site-header.svelte';
 
 	let { children } = $props();
 
@@ -16,14 +16,17 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<!-- Default title; pages can set their own (e.g. the event page). -->
+	<title>Bis</title>
 </svelte:head>
 <Toaster
 	class="**:data-description:whitespace-pre-line"
 	toastOptions={{ classes: { description: 'text-foreground/80!' } }}
 />
 
-{@render children()}
-
-<div class="fixed right-3 bottom-3 z-40 rounded-md bg-background/80 backdrop-blur">
-	<LanguageSwitch />
+<div class="flex min-h-dvh flex-col">
+	<SiteHeader />
+	<main class="flex flex-1 flex-col">
+		{@render children()}
+	</main>
 </div>

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
@@ -8,6 +8,7 @@
 	import { authService } from '$lib/auth/auth.service';
 	import CountrySelect from '$lib/components/country-select.svelte';
 	import { ApiError } from '$lib/api/api-client';
+	import { getRedirect, gotoRedirect, withRedirect } from '$lib/helpers/redirect.helper';
 	import { m } from '$lib/paraglide/messages';
 
 	let firstName = $state('');
@@ -28,13 +29,20 @@
 			password === confirmPassword
 	);
 
+	// Switching to the login form keeps the way back (e.g. to the event page).
+	const loginHref = $derived(
+		page.url.searchParams.has('redirect')
+			? withRedirect(resolve('/login'), getRedirect(page.url))
+			: resolve('/login')
+	);
+
 	async function register(e: SubmitEvent) {
 		e.preventDefault();
 		if (!formValid) return;
 		submitting = true;
 		try {
 			await authService.register({ email, password, firstName, lastName, country });
-			await goto(resolve('/dashboard'));
+			await gotoRedirect(page.url);
 		} catch (err) {
 			const description =
 				err instanceof ApiError && err.status === 409
@@ -47,7 +55,7 @@
 	}
 </script>
 
-<div class="flex min-h-screen items-center justify-center p-6">
+<div class="flex flex-1 items-center justify-center p-6">
 	<div class="grid w-full max-w-md gap-6">
 		<div class="grid gap-1">
 			<h1 class="text-2xl font-semibold">{m.register_title()}</h1>
@@ -118,7 +126,9 @@
 
 		<p class="text-center text-sm text-muted-foreground">
 			{m.register_have_account()}
-			<a href={resolve('/login')} class="underline underline-offset-4">{m.register_login_link()}</a>
+			<Button variant="link" href={loginHref} class="h-auto p-0 text-foreground underline"
+				>{m.register_login_link()}</Button
+			>
 		</p>
 	</div>
 </div>

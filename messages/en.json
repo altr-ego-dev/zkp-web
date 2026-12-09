@@ -1,7 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 
-	"loading": "Loading…",
 	"language": "Language",
 	"email": "Email",
 	"password": "Password",
@@ -18,6 +17,27 @@
 	"error_request_failed": "Request failed ({status}).",
 	"error_invalid_credentials": "Wrong email or password.",
 	"error_email_taken": "This email is already registered.",
+
+	"header_account": "My account",
+	"header_logout": "Log out",
+	"header_login": "Log in",
+	"header_register": "Register",
+
+	"events_title": "Upcoming events",
+	"events_adults_only": "All events are for adults (18+) only.",
+
+	"event_back": "All events",
+	"event_register_to_buy": "Register to buy a ticket",
+	"event_prove_age_hint": "To buy a ticket, prove that you are 18 or older.",
+	"event_prove_age": "Prove you're of legal age",
+	"event_age_proven": "Your age is proven.",
+	"event_buy": "Buy ticket",
+	"event_purchase_unavailable": "Ticket purchase isn't available right now. Please try again later.",
+	"error_not_found_title": "Page not found",
+	"error_not_found_text": "The page you're looking for doesn't exist.",
+	"error_generic_title": "Something went wrong",
+	"error_generic_text": "Please try again later.",
+	"error_back_to_events": "Back to events",
 
 	"login_title": "Log in",
 	"login_subtitle": "Welcome back.",
@@ -44,7 +64,6 @@
 	"date_placeholder": "Select date",
 
 	"dashboard_greeting": "Hello, {name}",
-	"dashboard_logout": "Log out",
 	"dashboard_not_proven_title": "Your age is not proven yet",
 	"dashboard_not_proven_description": "Prove that you are 18 or older to continue.",
 	"dashboard_prove_age": "Prove my age",
@@ -56,12 +75,15 @@
 	"dashboard_deleting": "Deleting…",
 	"dashboard_proof_deleted": "Your proof was deleted.",
 	"dashboard_delete_failed": "Deleting the proof failed",
+	"dashboard_zk_note": "This is a proof of legal age. Your date of birth can't be read from it.",
+	"dashboard_back_to_event": "Back to the event",
 
 	"protocol_legacy": "Legacy",
 	"protocol_snark": "zk-SNARK",
 	"protocol_stark": "zk-STARK",
 
-	"modal_title": "Prove your age",
+	"modal_title": "Prove you're of legal age",
+	"modal_context": "Tickets are only available to adults.",
 	"modal_description": "Choose which data to hide. If you hide your date of birth, a zero-knowledge proof shows you are 18 or older without revealing it.",
 	"modal_data_heading": "Your data: tick what you want to hide",
 	"modal_data_hint": "Name, email and country are needed for your account and can't be hidden.",

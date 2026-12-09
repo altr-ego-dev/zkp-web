@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { authService } from '$lib/auth/auth.service';
 	import { ApiError } from '$lib/api/api-client';
+	import { getRedirect, gotoRedirect, withRedirect } from '$lib/helpers/redirect.helper';
 	import { m } from '$lib/paraglide/messages';
 
 	let email = $state('');
@@ -15,13 +16,20 @@
 
 	const formValid = $derived(!!email && !!password);
 
+	// Switching to the register form keeps the way back (e.g. to the event page).
+	const registerHref = $derived(
+		page.url.searchParams.has('redirect')
+			? withRedirect(resolve('/register'), getRedirect(page.url))
+			: resolve('/register')
+	);
+
 	async function login(e: SubmitEvent) {
 		e.preventDefault();
 		if (!formValid) return;
 		submitting = true;
 		try {
 			await authService.login({ email, password });
-			await goto(resolve('/dashboard'));
+			await gotoRedirect(page.url);
 		} catch (err) {
 			const description =
 				err instanceof ApiError && err.status === 401
@@ -34,7 +42,7 @@
 	}
 </script>
 
-<div class="flex min-h-screen items-center justify-center p-6">
+<div class="flex flex-1 items-center justify-center p-6">
 	<div class="grid w-full max-w-md gap-6">
 		<div class="grid gap-1">
 			<h1 class="text-2xl font-semibold">{m.login_title()}</h1>
@@ -70,8 +78,8 @@
 
 		<p class="text-center text-sm text-muted-foreground">
 			{m.login_no_account()}
-			<a href={resolve('/register')} class="underline underline-offset-4"
-				>{m.login_register_link()}</a
+			<Button variant="link" href={registerHref} class="h-auto p-0 text-foreground underline"
+				>{m.login_register_link()}</Button
 			>
 		</p>
 	</div>

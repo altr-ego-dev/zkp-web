@@ -1,15 +1,20 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
-	import { tokenStorage } from '$lib/auth/token-storage';
+	import EventCard from '$lib/components/event-card.svelte';
+	import { getEvents } from '$lib/data/events';
 	import { m } from '$lib/paraglide/messages';
 
-	onMount(() => {
-		goto(resolve(tokenStorage.get() ? '/dashboard' : '/login'), { replaceState: true });
-	});
+	const events = getEvents();
 </script>
 
-<div class="flex min-h-screen items-center justify-center">
-	<p class="text-sm text-muted-foreground">{m.loading()}</p>
+<div class="mx-auto grid w-full max-w-5xl gap-6 p-4 py-8">
+	<div class="grid gap-1">
+		<h1 class="text-2xl font-semibold">{m.events_title()}</h1>
+		<p class="text-sm text-muted-foreground">{m.events_adults_only()}</p>
+	</div>
+
+	<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		{#each events as event (event.slug)}
+			<EventCard {event} />
+		{/each}
+	</div>
 </div>
