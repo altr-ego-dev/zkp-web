@@ -4,6 +4,7 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import { Toaster } from '$lib/components/ui/sonner';
 	import { authService } from '$lib/auth/auth.service';
+	import LanguageSwitch from '$lib/components/language-switch.svelte';
 
 	let { children } = $props();
 
@@ -22,3 +23,7 @@
 />
 
 {@render children()}
+
+<div class="fixed right-3 bottom-3 z-40 rounded-md bg-background/80 backdrop-blur">
+	<LanguageSwitch />
+</div>

@@ -9,9 +9,12 @@
 	import { apiClient } from '$lib/api/api-client';
 	import { authStore } from '$lib/auth/auth.store.svelte';
 	import { countryName } from '$lib/helpers/country.helper';
+	import { getLocale } from '$lib/paraglide/runtime';
 	import { generateSnarkProof } from '$lib/provers/snark';
 	import { generateStarkProof } from '$lib/provers/stark';
-	import { PROTOCOL_LABELS, VerificationProtocol } from '$lib/enums/verification-protocol.enum';
+	import { VerificationProtocol } from '$lib/enums/verification-protocol.enum';
+	import { formatDate, formatMs, protocolLabel } from '$lib/helpers/i18n.helper';
+	import { m } from '$lib/paraglide/messages';
 	import { VerificationFailReason } from '$lib/enums/verification-fail-reason.enum';
 	import type { VerificationResponseDto } from '$lib/dto/verification-response.dto';
 	import type {
@@ -68,26 +71,26 @@
 	const fields = $derived([
 		{
 			id: 'name',
-			label: 'Name',
+			label: m.name(),
 			value: `${authStore.user?.firstName} ${authStore.user?.lastName}`
 		},
-		{ id: 'email', label: 'Email', value: authStore.user?.email },
+		{ id: 'email', label: m.email(), value: authStore.user?.email },
 		{
 			id: 'birthdate',
-			label: 'Date of birth',
-			value: birthdate.toDate(getLocalTimeZone()).toLocaleDateString()
+			label: m.date_of_birth(),
+			value: formatDate(birthdate.toDate(getLocalTimeZone()))
 		},
 		{
 			id: 'country',
-			label: 'Country',
+			label: m.country(),
 			value: authStore.user ? countryName(authStore.user.country) : ''
 		}
 	]);
 
-	const FAIL_MESSAGES: Record<VerificationFailReason, string> = {
-		[VerificationFailReason.INVALID_PROOF]: 'The proof is invalid.',
-		[VerificationFailReason.INVALID_OUTPUT]: 'The proof does not show you are 18 or older.',
-		[VerificationFailReason.INVALID_DATE]: 'The proof is out of date. Generate a new one.'
+	const FAIL_MESSAGES: Record<VerificationFailReason, () => string> = {
+		[VerificationFailReason.INVALID_PROOF]: m.modal_fail_invalid_proof,
+		[VerificationFailReason.INVALID_OUTPUT]: m.modal_fail_invalid_output,
+		[VerificationFailReason.INVALID_DATE]: m.modal_fail_invalid_date
 	};
 
 	// Reset every time the modal opens.
@@ -110,10 +113,10 @@
 					? await generateSnarkProof(birthdate)
 					: await generateStarkProof(birthdate);
 			const generationTimeMs = performance.now() - start;
-			if (!proof) throw new Error('Proof generation failed.');
+			if (!proof) throw new Error(m.modal_generation_failed());
 			generated = { key, payload: { ...proof, generationTimeMs } };
 		} catch (e) {
-			toast.error((e as Error).message ?? 'Failed to generate proof.');
+			toast.error((e as Error).message ?? m.modal_generation_failed());
 		} finally {
 			generatingProof = false;
 		}
@@ -125,29 +128,33 @@
 		try {
 			const result = await apiClient.post<VerificationResponseDto>(`/verify/${protocol}`, payload);
 			const description = [
-				`Protocol: ${PROTOCOL_LABELS[result.protocol]}`,
+				m.modal_result_protocol({ protocol: protocolLabel(result.protocol) }),
 				payload.generationTimeMs != null
-					? `Generation time: ${payload.generationTimeMs.toFixed(3)} ms`
+					? m.modal_result_generation_time({ ms: formatMs(payload.generationTimeMs) })
 					: null,
 				result.verificationTimeMs != null
-					? `Verification time: ${result.verificationTimeMs.toFixed(3)} ms`
+					? m.modal_result_verification_time({ ms: formatMs(result.verificationTimeMs) })
 					: null,
-				result.proofSizeBytes != null ? `Proof size: ${result.proofSizeBytes} B` : null
+				result.proofSizeBytes != null
+					? m.modal_result_proof_size({ bytes: result.proofSizeBytes.toLocaleString(getLocale()) })
+					: null
 			]
 				.filter(Boolean)
 				.join('\n');
 
 			if (!result.valid) {
-				const reason = result.reason ? FAIL_MESSAGES[result.reason] : 'Verification failed.';
+				const reason = result.reason
+					? FAIL_MESSAGES[result.reason]()
+					: m.modal_verification_failed();
 				toast.error(reason, { description });
 				return;
 			}
 
-			toast.success('Your age is proven.', { description });
+			toast.success(m.modal_success(), { description });
 			open = false;
 			onSuccess();
 		} catch (e) {
-			toast.error('Submitting the proof failed', { description: (e as Error).message });
+			toast.error(m.modal_submit_failed(), { description: (e as Error).message });
 		} finally {
 			submitting = false;
 		}
@@ -159,10 +166,9 @@
 		<Dialog.Overlay />
 		<Dialog.Content class="flex h-[36rem] max-h-[calc(100dvh-2rem)] flex-col sm:max-w-2xl">
 			<Dialog.Header>
-				<Dialog.Title>Prove your age</Dialog.Title>
+				<Dialog.Title>{m.modal_title()}</Dialog.Title>
 				<Dialog.Description>
-					Choose which data to hide. If you hide your date of birth, a zero-knowledge proof shows
-					you are 18 or older without revealing it.
+					{m.modal_description()}
 				</Dialog.Description>
 			</Dialog.Header>
 
@@ -172,17 +178,17 @@
 				<div class="grid min-w-0 flex-1 content-start gap-4 overflow-y-auto">
 					<div class="grid gap-2">
 						<div class="grid gap-0.5">
-							<Label>Your data: tick what you want to hide</Label>
+							<Label>{m.modal_data_heading()}</Label>
 							<p class="text-xs text-muted-foreground">
-								Name, email and country are needed for your account and can't be hidden.
+								{m.modal_data_hint()}
 							</p>
 						</div>
 						<table class="w-full overflow-hidden rounded-md text-sm ring-1 ring-border">
 							<thead class="bg-muted/50 text-xs text-muted-foreground">
 								<tr>
-									<th class="w-12 px-3 py-2 text-left font-medium">Hide</th>
-									<th class="px-3 py-2 text-left font-medium">Data</th>
-									<th class="px-3 py-2 text-left font-medium">Value</th>
+									<th class="w-12 px-3 py-2 text-left font-medium">{m.modal_column_hide()}</th>
+									<th class="px-3 py-2 text-left font-medium">{m.modal_column_data()}</th>
+									<th class="px-3 py-2 text-left font-medium">{m.modal_column_value()}</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -218,7 +224,7 @@
 
 					{#if hideBirthdate}
 						<div class="grid gap-2">
-							<Label>Verification protocol</Label>
+							<Label>{m.modal_protocol()}</Label>
 							<RadioGroup.Root
 								value={zkProtocol}
 								onValueChange={(value) => (zkProtocol = value as VerificationProtocol)}
@@ -226,9 +232,7 @@
 								{#each ZK_PROTOCOLS as value (value)}
 									<div class="flex items-center gap-2">
 										<RadioGroup.Item {value} id="protocol-{value}" />
-										<Label for="protocol-{value}" class="font-normal"
-											>{PROTOCOL_LABELS[value]}</Label
-										>
+										<Label for="protocol-{value}" class="font-normal">{protocolLabel(value)}</Label>
 									</div>
 								{/each}
 							</RadioGroup.Root>
@@ -238,13 +242,13 @@
 
 				<div class="w-px shrink-0 bg-border"></div>
 				<div class="flex w-64 min-w-64 flex-col gap-2">
-					<Label>What we'll send</Label>
+					<Label>{m.modal_payload_title()}</Label>
 					<pre
 						class="min-h-0 flex-1 overflow-auto rounded-md bg-muted p-3 text-xs break-all whitespace-pre-wrap">{#if payload}{JSON.stringify(
 								payload,
 								null,
 								2
-							)}{:else if !zkProtocol}Choose a protocol.{:else}Generate a proof to see what will be sent.{/if}</pre>
+							)}{:else if !zkProtocol}{m.modal_payload_choose_protocol()}{:else}{m.modal_payload_generate_first()}{/if}</pre>
 				</div>
 			</div>
 
@@ -257,10 +261,10 @@
 					class="w-full {hideBirthdate ? '' : 'invisible'}"
 					aria-hidden={!hideBirthdate}
 				>
-					{generatingProof ? 'Generating…' : 'Generate proof of legal age'}
+					{generatingProof ? m.modal_generating() : m.modal_generate()}
 				</Button>
 				<Button disabled={!canSubmit} onclick={submitProof} class="w-full">
-					{submitting ? 'Submitting…' : 'Submit proof'}
+					{submitting ? m.modal_submitting() : m.modal_submit()}
 				</Button>
 			</Dialog.Footer>
 		</Dialog.Content>

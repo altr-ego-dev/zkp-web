@@ -6,6 +6,8 @@
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { authService } from '$lib/auth/auth.service';
+	import { ApiError } from '$lib/api/api-client';
+	import { m } from '$lib/paraglide/messages';
 
 	let email = $state('');
 	let password = $state('');
@@ -21,7 +23,11 @@
 			await authService.login({ email, password });
 			await goto(resolve('/dashboard'));
 		} catch (err) {
-			toast.error('Login failed', { description: (err as Error).message });
+			const description =
+				err instanceof ApiError && err.status === 401
+					? m.error_invalid_credentials()
+					: (err as Error).message;
+			toast.error(m.login_failed(), { description });
 		} finally {
 			submitting = false;
 		}
@@ -31,24 +37,24 @@
 <div class="flex min-h-screen items-center justify-center p-6">
 	<div class="grid w-full max-w-md gap-6">
 		<div class="grid gap-1">
-			<h1 class="text-2xl font-semibold">Log in</h1>
-			<p class="text-sm text-muted-foreground">Welcome back.</p>
+			<h1 class="text-2xl font-semibold">{m.login_title()}</h1>
+			<p class="text-sm text-muted-foreground">{m.login_subtitle()}</p>
 		</div>
 
 		<form class="grid gap-4" onsubmit={login}>
 			<div class="grid gap-2">
-				<Label for="email">Email</Label>
+				<Label for="email">{m.email()}</Label>
 				<Input
 					id="email"
 					type="email"
 					bind:value={email}
-					placeholder="jane@example.com"
+					placeholder={m.placeholder_email()}
 					autocomplete="email"
 				/>
 			</div>
 
 			<div class="grid gap-2">
-				<Label for="password">Password</Label>
+				<Label for="password">{m.password()}</Label>
 				<Input
 					id="password"
 					type="password"
@@ -58,13 +64,14 @@
 			</div>
 
 			<Button type="submit" class="w-full" disabled={!formValid || submitting}>
-				{submitting ? 'Logging in…' : 'Log in'}
+				{submitting ? m.login_submitting() : m.login_submit()}
 			</Button>
 		</form>
 
 		<p class="text-center text-sm text-muted-foreground">
-			No account yet? <a href={resolve('/register')} class="underline underline-offset-4"
-				>Register</a
+			{m.login_no_account()}
+			<a href={resolve('/register')} class="underline underline-offset-4"
+				>{m.login_register_link()}</a
 			>
 		</p>
 	</div>
