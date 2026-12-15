@@ -6,8 +6,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Bis theme: warm neutrals with an amber accent, in light and dark (toggle in the header).
-   Amber is light, so text on it (primary-foreground) is dark in both themes. */
+/* Bis theme: warm neutrals with a coral (red-orange) accent, in light and dark (toggle in the header).
+   Light theme: deeper coral with white text (~4.5:1). Dark theme: brighter coral with dark text.
+   Destructive is a deeper crimson, so "delete" doesn't look like the main action colour. */
 :root {
 	--radius: 0.75rem;
 	--background: oklch(0.985 0.006 85);
@@ -16,18 +17,18 @@
 	--card-foreground: oklch(0.2 0.015 60);
 	--popover: oklch(1 0 0);
 	--popover-foreground: oklch(0.2 0.015 60);
-	--primary: oklch(0.78 0.155 75);
-	--primary-foreground: oklch(0.22 0.03 60);
+	--primary: oklch(0.57 0.2 37);
+	--primary-foreground: oklch(0.99 0.005 60);
 	--secondary: oklch(0.95 0.012 85);
 	--secondary-foreground: oklch(0.25 0.02 60);
 	--muted: oklch(0.955 0.01 85);
 	--muted-foreground: oklch(0.49 0.02 60);
-	--accent: oklch(0.95 0.035 85);
-	--accent-foreground: oklch(0.25 0.03 60);
-	--destructive: oklch(0.577 0.245 27.325);
+	--accent: oklch(0.95 0.025 40);
+	--accent-foreground: oklch(0.25 0.04 35);
+	--destructive: oklch(0.5 0.2 18);
 	--border: oklch(0.91 0.012 80);
 	--input: oklch(0.91 0.012 80);
-	--ring: oklch(0.75 0.15 75);
+	--ring: oklch(0.62 0.18 37);
 }
 
 .dark {
@@ -37,18 +38,18 @@
 	--card-foreground: oklch(0.96 0.006 85);
 	--popover: oklch(0.205 0.01 60);
 	--popover-foreground: oklch(0.96 0.006 85);
-	--primary: oklch(0.82 0.155 78);
-	--primary-foreground: oklch(0.2 0.03 60);
+	--primary: oklch(0.7 0.17 40);
+	--primary-foreground: oklch(0.18 0.03 40);
 	--secondary: oklch(0.27 0.012 60);
 	--secondary-foreground: oklch(0.96 0.006 85);
 	--muted: oklch(0.27 0.012 60);
 	--muted-foreground: oklch(0.71 0.02 75);
-	--accent: oklch(0.3 0.03 70);
+	--accent: oklch(0.3 0.04 35);
 	--accent-foreground: oklch(0.96 0.006 85);
-	--destructive: oklch(0.704 0.191 22.216);
+	--destructive: oklch(0.64 0.2 15);
 	--border: oklch(1 0 0 / 10%);
 	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.8 0.15 78);
+	--ring: oklch(0.7 0.17 40);
 }
 
 @theme inline {

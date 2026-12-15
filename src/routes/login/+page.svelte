@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import { Button } from '$lib/components/ui/button';
+	import AuthLayout from '$lib/components/auth-layout.svelte';
 	import PageTitle from '$lib/components/page-title.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -45,10 +46,10 @@
 
 <PageTitle title={m.login_title()} />
 
-<div class="flex flex-1 items-center justify-center p-6">
-	<div class="grid w-full max-w-md gap-6">
+<AuthLayout image="/images/events/vrocina-2027-sm.webp">
+	<div class="grid gap-6">
 		<div class="grid gap-1">
-			<h1 class="text-2xl font-semibold">{m.login_title()}</h1>
+			<h1 class="text-3xl font-bold">{m.login_title()}</h1>
 			<p class="text-sm text-muted-foreground">{m.login_subtitle()}</p>
 		</div>
 
@@ -86,4 +87,4 @@
 			>
 		</p>
 	</div>
-</div>
+</AuthLayout>
