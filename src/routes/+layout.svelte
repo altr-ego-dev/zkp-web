@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
+	import { ModeWatcher } from 'mode-watcher';
 	import favicon from '$lib/assets/favicon.svg';
 	import { Toaster } from '$lib/components/ui/sonner';
 	import { authService } from '$lib/auth/auth.service';
@@ -16,9 +17,9 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<!-- Default title; pages can set their own (e.g. the event page). -->
-	<title>Bis</title>
 </svelte:head>
+<!-- Light/dark: follows the system until the user picks one with the header toggle (stored). -->
+<ModeWatcher />
 <Toaster
 	class="**:data-description:whitespace-pre-line"
 	toastOptions={{ classes: { description: 'text-foreground/80!' } }}

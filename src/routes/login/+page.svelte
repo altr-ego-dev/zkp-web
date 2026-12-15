@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import { Button } from '$lib/components/ui/button';
+	import PageTitle from '$lib/components/page-title.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { authService } from '$lib/auth/auth.service';
@@ -41,6 +42,8 @@
 		}
 	}
 </script>
+
+<PageTitle title={m.login_title()} />
 
 <div class="flex flex-1 items-center justify-center p-6">
 	<div class="grid w-full max-w-md gap-6">

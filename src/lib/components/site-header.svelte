@@ -4,6 +4,7 @@
 	import TicketIcon from '@lucide/svelte/icons/ticket';
 	import { Button } from '$lib/components/ui/button';
 	import LanguageSwitch from '$lib/components/language-switch.svelte';
+	import ThemeToggle from '$lib/components/theme-toggle.svelte';
 	import { authService } from '$lib/auth/auth.service';
 	import { authStore } from '$lib/auth/auth.store.svelte';
 	import { m } from '$lib/paraglide/messages';
@@ -34,8 +35,9 @@
 					<Button size="sm" href={resolve('/register')}>{m.header_register()}</Button>
 				{/if}
 			{/if}
-			<div class="ml-2 border-l border-border pl-2">
+			<div class="ml-2 flex items-center gap-1 border-l border-border pl-2">
 				<LanguageSwitch />
+				<ThemeToggle />
 			</div>
 		</nav>
 	</div>

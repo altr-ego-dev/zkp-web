@@ -1,10 +1,13 @@
 <script lang="ts">
 	import EventCard from '$lib/components/event-card.svelte';
+	import PageTitle from '$lib/components/page-title.svelte';
 	import { getEvents } from '$lib/data/events';
 	import { m } from '$lib/paraglide/messages';
 
 	const events = getEvents();
 </script>
+
+<PageTitle />
 
 <div class="mx-auto grid w-full max-w-5xl gap-6 p-4 py-8">
 	<div class="grid gap-1">

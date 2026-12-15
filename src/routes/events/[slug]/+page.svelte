@@ -7,6 +7,7 @@
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import MapPinIcon from '@lucide/svelte/icons/map-pin';
 	import { Button } from '$lib/components/ui/button';
+	import PageTitle from '$lib/components/page-title.svelte';
 	import * as Card from '$lib/components/ui/card';
 	import { authStore } from '$lib/auth/auth.store.svelte';
 	import { formatEventDate, formatPrice } from '$lib/helpers/i18n.helper';
@@ -23,15 +24,13 @@
 	const loginHref = $derived(withRedirect(resolve('/login'), page.url.pathname));
 	const dashboardHref = $derived(withRedirect(resolve('/dashboard'), page.url.pathname));
 
-	// There is no ticket purchase: the study ends once the age is proven.
+	// There is no ticket purchase: the study ends once the age is verified.
 	function buyTicket() {
 		toast.error(m.event_purchase_unavailable());
 	}
 </script>
 
-<svelte:head>
-	<title>{event.name} · Bis</title>
-</svelte:head>
+<PageTitle title={event.name} />
 
 <div class="mx-auto grid w-full max-w-5xl gap-6 p-4 py-8">
 	<a
@@ -85,15 +84,15 @@
 						</div>
 					{:else if !authStore.user.ageVerified}
 						<div class="grid gap-2">
-							<p class="text-sm text-muted-foreground">{m.event_prove_age_hint()}</p>
+							<p class="text-sm text-muted-foreground">{m.event_verify_age_hint()}</p>
 							<Button class="w-full" href={dashboardHref}>
-								{m.event_prove_age()}
+								{m.event_verify_age()}
 							</Button>
 						</div>
 					{:else}
 						<div class="grid gap-2">
 							<p class="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400">
-								<CircleCheckIcon class="size-4" />{m.event_age_proven()}
+								<CircleCheckIcon class="size-4" />{m.event_age_verified()}
 							</p>
 							<Button class="w-full" onclick={buyTicket}>{m.event_buy()}</Button>
 						</div>

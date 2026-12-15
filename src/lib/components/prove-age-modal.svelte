@@ -136,7 +136,7 @@
 					? m.modal_result_verification_time({ ms: formatMs(result.verificationTimeMs) })
 					: null,
 				result.proofSizeBytes != null
-					? m.modal_result_proof_size({ bytes: result.proofSizeBytes.toLocaleString(getLocale()) })
+					? m.modal_result_data_size({ bytes: result.proofSizeBytes.toLocaleString(getLocale()) })
 					: null
 			]
 				.filter(Boolean)
@@ -164,7 +164,7 @@
 <Dialog.Root bind:open>
 	<Dialog.Portal>
 		<Dialog.Overlay />
-		<Dialog.Content class="flex h-[36rem] max-h-[calc(100dvh-2rem)] flex-col sm:max-w-2xl">
+		<Dialog.Content class="flex h-[42rem] max-h-[calc(100dvh-2rem)] flex-col sm:max-w-3xl">
 			<Dialog.Header>
 				<Dialog.Title>{m.modal_title()}</Dialog.Title>
 				<Dialog.Description class="grid gap-1">
@@ -237,6 +237,15 @@
 									</div>
 								{/each}
 							</RadioGroup.Root>
+							<!-- Next to the protocol choice it belongs to; only "Verify" stays in the footer. -->
+							<Button
+								variant="outline"
+								disabled={!canGenerateProof || generatingProof}
+								onclick={generateProof}
+								class="mt-1 w-fit"
+							>
+								{generatingProof ? m.modal_generating() : m.modal_generate()}
+							</Button>
 						</div>
 					{/if}
 				</div>
@@ -253,17 +262,7 @@
 				</div>
 			</div>
 
-			<Dialog.Footer class="flex-col gap-2 sm:flex-col">
-				<!-- Hidden but still taking its space, so the footer doesn't jump when it appears. -->
-				<Button
-					variant="outline"
-					disabled={!canGenerateProof || generatingProof}
-					onclick={generateProof}
-					class="w-full {hideBirthdate ? '' : 'invisible'}"
-					aria-hidden={!hideBirthdate}
-				>
-					{generatingProof ? m.modal_generating() : m.modal_generate()}
-				</Button>
+			<Dialog.Footer>
 				<Button disabled={!canSubmit} onclick={submitProof} class="w-full">
 					{submitting ? m.modal_submitting() : m.modal_submit()}
 				</Button>
