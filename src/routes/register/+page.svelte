@@ -12,6 +12,9 @@
 	import { ApiError } from '$lib/api/api-client';
 	import { getRedirect, gotoRedirect, withRedirect } from '$lib/helpers/redirect.helper';
 	import { m } from '$lib/paraglide/messages';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	let firstName = $state('');
 	let lastName = $state('');
@@ -59,7 +62,7 @@
 
 <PageTitle title={m.register_title()} />
 
-<AuthLayout image="/images/events/sol-fest-2027-sm.webp">
+<AuthLayout image={data.image}>
 	<div class="grid gap-6">
 		<div class="grid gap-1">
 			<h1 class="text-3xl font-bold">{m.register_title()}</h1>

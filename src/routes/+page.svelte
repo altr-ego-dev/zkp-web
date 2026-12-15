@@ -20,7 +20,7 @@
 	<!-- Intro -->
 	<section class="grid max-w-2xl gap-4">
 		<p class="flex items-center gap-2 text-sm text-muted-foreground">
-			<span class="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+			<span class="rounded-full bg-salmon px-2 py-0.5 text-xs font-bold text-salmon-foreground">
 				18+
 			</span>
 			{m.events_adults_only()}
@@ -52,7 +52,7 @@
 			></div>
 
 			<div class="grid w-full gap-3 p-6 text-white sm:p-8">
-				<span class="text-xs font-semibold tracking-widest text-primary uppercase">
+				<span class="text-xs font-semibold tracking-widest text-salmon uppercase">
 					{m.home_next_event()}
 				</span>
 				<h2 class="text-3xl font-bold sm:text-4xl">{featured.name}</h2>

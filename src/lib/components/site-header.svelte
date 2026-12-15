@@ -5,7 +5,6 @@
 	import TicketIcon from '@lucide/svelte/icons/ticket';
 	import { Button } from '$lib/components/ui/button';
 	import LanguageSwitch from '$lib/components/language-switch.svelte';
-	import ThemeToggle from '$lib/components/theme-toggle.svelte';
 	import { authService } from '$lib/auth/auth.service';
 	import { authStore } from '$lib/auth/auth.store.svelte';
 	import { m } from '$lib/paraglide/messages';
@@ -28,7 +27,7 @@
 				class="flex items-center gap-2 font-display text-xl font-bold tracking-tight"
 			>
 				<span
-					class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+					class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-salmon text-primary-foreground"
 				>
 					<TicketIcon class="size-4" />
 				</span>
@@ -66,7 +65,6 @@
 			{/if}
 			<div class="ml-1 flex items-center gap-1 border-l border-border pl-1 sm:ml-2 sm:pl-2">
 				<LanguageSwitch />
-				<ThemeToggle />
 			</div>
 		</nav>
 	</div>

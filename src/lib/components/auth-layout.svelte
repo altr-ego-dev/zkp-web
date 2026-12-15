@@ -3,7 +3,7 @@
 	import { m } from '$lib/paraglide/messages';
 
 	// Shared by login and register: the form in a card, and a festival photo beside it on wide screens.
-	// `image` is an event photo from /static (the 800 px file is enough for the half-width panel).
+	// `image` comes from the page's load function (randomAuthImage).
 	let { image, children }: { image: string; children: Snippet } = $props();
 </script>
 

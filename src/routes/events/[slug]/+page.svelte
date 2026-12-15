@@ -86,7 +86,7 @@
 
 		<div class="grid gap-3 p-6 text-white sm:p-8">
 			<span
-				class="w-fit rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground"
+				class="w-fit rounded-full bg-salmon px-2.5 py-0.5 text-xs font-bold text-salmon-foreground"
 			>
 				18+
 			</span>
@@ -116,7 +116,7 @@
 				{#each info as item (item.label)}
 					<div class="flex items-start gap-3 rounded-xl bg-card p-4 ring-1 ring-border">
 						<span
-							class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary"
+							class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-salmon/25 text-foreground"
 						>
 							<item.icon class="size-4" />
 						</span>

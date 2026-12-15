@@ -72,7 +72,7 @@
 	<!-- Profile header -->
 	<div class="flex items-center gap-4">
 		<div
-			class="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary font-display text-xl font-semibold text-primary-foreground"
+			class="flex size-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-salmon font-display text-xl font-semibold text-primary-foreground"
 			aria-hidden="true"
 		>
 			{initials}
@@ -102,7 +102,7 @@
 					</p>
 				{:else}
 					<p class="flex items-center gap-2 font-display text-lg font-semibold">
-						<ShieldAlertIcon class="size-5 text-primary" />{m.dashboard_status_not_verified()}
+						<ShieldAlertIcon class="size-5 text-salmon" />{m.dashboard_status_not_verified()}
 					</p>
 				{/if}
 			</Card.Content>
@@ -132,7 +132,7 @@
 							</span>
 						{:else}
 							<span
-								class="rounded-full bg-primary/20 px-2.5 py-0.5 text-xs font-medium text-foreground"
+								class="rounded-full bg-salmon/25 px-2.5 py-0.5 text-xs font-medium text-foreground"
 							>
 								{m.dashboard_status_not_verified()}
 							</span>
