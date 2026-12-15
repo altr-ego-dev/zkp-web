@@ -3,10 +3,11 @@
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale, setLocale, type Locale } from '$lib/paraglide/runtime';
 
-	// Each language is named in itself, so it's recognisable whatever the current one is.
-	const LANGUAGES: { locale: Locale; label: string }[] = [
-		{ locale: 'en', label: 'English' },
-		{ locale: 'sl', label: 'Slovenščina' }
+	// Shown as codes (no flags: Windows doesn't render flag emoji, and a flag is a country, not a
+	// language). The full name, in the language itself, is the tooltip and the accessible name.
+	const LANGUAGES: { locale: Locale; label: string; short: string }[] = [
+		{ locale: 'en', label: 'English', short: 'EN' },
+		{ locale: 'sl', label: 'Slovenščina', short: 'SL' }
 	];
 
 	const current = getLocale();
@@ -19,8 +20,11 @@
 			variant={language.locale === current ? 'secondary' : 'ghost'}
 			aria-pressed={language.locale === current}
 			onclick={() => setLocale(language.locale)}
+			aria-label={language.label}
+			title={language.label}
+			class="px-2 font-semibold"
 		>
-			{language.label}
+			{language.short}
 		</Button>
 	{/each}
 </div>

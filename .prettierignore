@@ -10,3 +10,6 @@ bun.lockb
 
 # Paraglide (compiled messages)
 /src/lib/paraglide/
+
+# shadcn-svelte components (copied library code, keep upstream formatting)
+/src/lib/components/ui/

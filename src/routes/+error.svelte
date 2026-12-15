@@ -2,8 +2,11 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { Button } from '$lib/components/ui/button';
+	import PageTitle from '$lib/components/page-title.svelte';
 	import { m } from '$lib/paraglide/messages';
 </script>
+
+<PageTitle title={page.status === 404 ? m.error_not_found_title() : m.error_generic_title()} />
 
 <div class="flex flex-1 items-center justify-center p-6">
 	<div class="grid max-w-md gap-4 text-center">

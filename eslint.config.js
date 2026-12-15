@@ -12,6 +12,9 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
+	// shadcn-svelte components: copied library code, replaced on re-add, not maintained by hand.
+	// svelte-check still type-checks them.
+	{ ignores: ['src/lib/components/ui/**'] },
 	js.configs.recommended,
 	...ts.configs.recommended,
 	...svelte.configs.recommended,

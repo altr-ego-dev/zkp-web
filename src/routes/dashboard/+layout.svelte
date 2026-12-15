@@ -6,6 +6,8 @@
 	import { authStore } from '$lib/auth/auth.store.svelte';
 	import { tokenStorage } from '$lib/auth/token-storage';
 	import { withRedirect } from '$lib/helpers/redirect.helper';
+	import PageTitle from '$lib/components/page-title.svelte';
+	import { m } from '$lib/paraglide/messages';
 
 	let { children } = $props();
 
@@ -19,6 +21,9 @@
 		}
 	});
 </script>
+
+<!-- Here, not in the page: the page only renders once the user is loaded. -->
+<PageTitle title={m.header_account()} />
 
 {#if authStore.isAuthenticated}
 	{@render children()}

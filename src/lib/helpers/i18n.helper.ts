@@ -46,6 +46,46 @@ export function formatEventDate(iso: string): string {
 	});
 }
 
+/** Day and short month for the date badge on event cards, e.g. { day: "16", month: "Jul" }. */
+export function formatEventDay(iso: string): { day: string; month: string } {
+	const date = new Date(iso);
+	const options = { timeZone: EVENT_TIME_ZONE } as const;
+	return {
+		day: date.toLocaleString(getLocale(), { ...options, day: 'numeric' }).replace('.', ''),
+		month: date.toLocaleString(getLocale(), { ...options, month: 'short' }).replace('.', '')
+	};
+}
+
+/** Event time only, e.g. "18:00" (sl) or "06:00 PM" (en). */
+export function formatEventTime(iso: string): string {
+	return new Date(iso).toLocaleString(getLocale(), {
+		hour: '2-digit',
+		minute: '2-digit',
+		timeZone: EVENT_TIME_ZONE
+	});
+}
+
+/** Weekday and date without the year, e.g. "Fri, July 16" (en) or "pet., 16. julij" (sl). */
+export function formatEventDateShort(iso: string): string {
+	return new Date(iso).toLocaleString(getLocale(), {
+		weekday: 'short',
+		day: 'numeric',
+		month: 'long',
+		timeZone: EVENT_TIME_ZONE
+	});
+}
+
+/** Full date without the time, e.g. "Friday, July 16, 2027" (en) or "petek, 16. julij 2027" (sl). */
+export function formatEventDateLong(iso: string): string {
+	return new Date(iso).toLocaleString(getLocale(), {
+		weekday: 'long',
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: EVENT_TIME_ZONE
+	});
+}
+
 /** Price in euros, e.g. "€49.00" (en) or "49,00 €" (sl). */
 export function formatPrice(eur: number): string {
 	return eur.toLocaleString(getLocale(), { style: 'currency', currency: 'EUR' });

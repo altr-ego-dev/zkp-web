@@ -1,121 +1,248 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@import "tw-animate-css";
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
 
 @custom-variant dark (&:is(.dark *));
 
+/* Bis theme: dark only (no light theme, no switcher; <html class="dark"> in app.html keeps the
+   shadcn dark: variants on). Warm near-black neutrals, orange #f05a3a (primary) and salmon pink #f03a58
+   (second accent), white text on both. A salmon glow sits behind the page (.page-glow, root layout). */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+	--radius: 0.75rem;
+	--background: oklch(0.16 0.008 60);
+	--foreground: oklch(0.96 0.006 85);
+	--card: oklch(0.205 0.01 60);
+	--card-foreground: oklch(0.96 0.006 85);
+	--popover: oklch(0.205 0.01 60);
+	--popover-foreground: oklch(0.96 0.006 85);
+	--primary: oklch(0.661 0.191 33.7);
+	--primary-foreground: oklch(0.99 0.004 30);
+	--secondary: oklch(0.27 0.012 60);
+	--secondary-foreground: oklch(0.96 0.006 85);
+	--muted: oklch(0.27 0.012 60);
+	--muted-foreground: oklch(0.71 0.02 75);
+	--salmon: oklch(0.633 0.216 17.3);
+	--salmon-foreground: oklch(0.99 0.004 30);
+	--glow-strong: oklch(0.633 0.216 17.3 / 44%);
+	--glow-soft: oklch(0.633 0.216 17.3 / 18%);
+	--glow-tip: oklch(0.661 0.191 33.7 / 50%);
+	--accent: oklch(0.3 0.05 20);
+	--accent-foreground: oklch(0.96 0.006 85);
+	--destructive: oklch(0.64 0.2 15);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.7 0.17 25);
 }
-
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-salmon: var(--salmon);
+	--color-salmon-foreground: var(--salmon-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+}
+
+/* Big salmon glow behind the content, "burning": a pink core that breathes (::before) and two orange
+   orbs at its edge (.glow-orb, markup in the root layout). Each orb wanders around its own point: the
+   outer element sways horizontally, the inner one vertically, with different, uneven durations, so the
+   path looks random but stays smooth. Fixed, full-window, under everything, no pointer events. Only
+   transform and opacity are animated. Colours: --glow-strong / --glow-soft (salmon), --glow-tip
+   (orange). Reduced motion: the same, much slower, with a brightness fade instead of the pulse. */
+.page-glow {
+	overflow: hidden;
+}
+
+/* Pink core. */
+.page-glow::before {
+	content: '';
+	position: absolute;
+	inset: -25%;
+	background: radial-gradient(
+		circle at 50% 45%,
+		var(--glow-strong) 0%,
+		var(--glow-strong) 12%,
+		var(--glow-soft) 24%,
+		transparent 36%
+	);
+	will-change: transform, opacity;
+	animation: glow-breathe 4s ease-in-out infinite alternate;
+}
+
+/* Orange orbs: placed with left/top (their own point) and centred with `translate`, which composes
+   with the animated `transform`. */
+.glow-orb {
+	position: absolute;
+	translate: -50% -50%;
+	will-change: transform;
+	animation: orb-sway-x var(--orb-x-time) ease-in-out infinite alternate;
+}
+.glow-orb > div {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle closest-side,
+		var(--glow-tip) 0%,
+		var(--glow-tip) 30%,
+		transparent 100%
+	);
+	will-change: transform, opacity;
+	animation:
+		orb-sway-y var(--orb-y-time) ease-in-out infinite alternate,
+		glow-flicker var(--orb-pulse-time) ease-in-out infinite alternate;
+}
+.glow-orb-a {
+	left: 34%;
+	top: 30%;
+	width: 34vmax;
+	height: 34vmax;
+	--orb-x-time: 7s;
+	--orb-y-time: 11s;
+	--orb-pulse-time: 2.5s;
+}
+.glow-orb-b {
+	left: 67%;
+	top: 56%;
+	width: 30vmax;
+	height: 30vmax;
+	--orb-x-time: 9.5s;
+	--orb-y-time: 6.5s;
+	--orb-pulse-time: 3.2s;
+}
+
+@keyframes glow-breathe {
+	0% {
+		transform: translate(0, 0) scale(0.96);
+		opacity: 0.88;
+	}
+	35% {
+		transform: translate(-5%, 3%) scale(1.06);
+		opacity: 1;
+	}
+	70% {
+		transform: translate(4%, -4%) scale(0.94);
+		opacity: 0.85;
+	}
+	100% {
+		transform: translate(5%, 2%) scale(1.08);
+		opacity: 1;
+	}
+}
+/* Uneven stops so the sway doesn't look like a plain back-and-forth. */
+@keyframes orb-sway-x {
+	0% {
+		transform: translateX(0);
+	}
+	30% {
+		transform: translateX(3vmax);
+	}
+	55% {
+		transform: translateX(-2vmax);
+	}
+	80% {
+		transform: translateX(2.5vmax);
+	}
+	100% {
+		transform: translateX(-1.5vmax);
+	}
+}
+@keyframes orb-sway-y {
+	0% {
+		transform: translateY(0) scale(1);
+	}
+	25% {
+		transform: translateY(-2.5vmax) scale(1.04);
+	}
+	60% {
+		transform: translateY(2vmax) scale(0.97);
+	}
+	100% {
+		transform: translateY(-1vmax) scale(1.02);
+	}
+}
+@keyframes glow-flicker {
+	0% {
+		opacity: 0.7;
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0.8;
+	}
+}
+@keyframes glow-fade {
+	from {
+		opacity: 0.65;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes glow-drift {
+	0% {
+		transform: translate(0, 0) scale(1);
+	}
+	50% {
+		transform: translate(-2%, 1.5%) scale(1.03);
+	}
+	100% {
+		transform: translate(2%, -1%) scale(0.98);
+	}
+}
+
+/* Reduced motion: no pulse, just a brightness fade, and everything moves about four times slower. */
+@media (prefers-reduced-motion: reduce) {
+	.page-glow::before {
+		animation:
+			glow-fade 4.5s ease-in-out infinite alternate,
+			glow-drift 24s ease-in-out infinite alternate;
+	}
+	.glow-orb {
+		animation-duration: calc(var(--orb-x-time) * 4);
+	}
+	.glow-orb > div {
+		animation:
+			orb-sway-y calc(var(--orb-y-time) * 4) ease-in-out infinite alternate,
+			glow-fade 6s ease-in-out infinite alternate;
+	}
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background font-sans text-foreground antialiased;
+	}
+	/* Display font for headings, incl. shadcn card and dialog titles (styled here, not in ui/). */
+	h1,
+	h2,
+	h3,
+	[data-slot='card-title'],
+	[data-slot='dialog-title'] {
+		@apply font-display tracking-tight;
+	}
 }

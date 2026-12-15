@@ -16,13 +16,18 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<!-- Default title; pages can set their own (e.g. the event page). -->
-	<title>Bis</title>
 </svelte:head>
 <Toaster
+	theme="dark"
 	class="**:data-description:whitespace-pre-line"
 	toastOptions={{ classes: { description: 'text-foreground/80!' } }}
 />
+
+<!-- Salmon glow behind all content (see .page-glow in app.css). -->
+<div class="page-glow pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+	<div class="glow-orb glow-orb-a"><div></div></div>
+	<div class="glow-orb glow-orb-b"><div></div></div>
+</div>
 
 <div class="flex min-h-dvh flex-col">
 	<SiteHeader />

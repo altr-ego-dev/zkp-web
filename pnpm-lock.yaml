@@ -11,6 +11,12 @@ importers:
       '@altr-ego-dev/zkp-artifacts':
         specifier: ^1.1.0
         version: 1.1.0
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/inter':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@guildofweavers/genstark':
         specifier: ^0.7.6
         version: 0.7.6
@@ -415,6 +421,12 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
+
+  '@fontsource-variable/bricolage-grotesque@5.3.2':
+    resolution: {integrity: sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ==}
+
+  '@fontsource-variable/inter@5.3.2':
+    resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
 
   '@guildofweavers/air-assembly@0.3.6':
     resolution: {integrity: sha512-SM31+paBXLG1RtyyIm5jXg7fZ4hi1YATBWDR+oqtIx0FRyaJxUbi5FefgwiSwv9EO+gsIZZxf5J2DAA+K6GAEw==}
@@ -2198,6 +2210,10 @@ snapshots:
       '@floating-ui/utils': 0.2.11
 
   '@floating-ui/utils@0.2.11': {}
+
+  '@fontsource-variable/bricolage-grotesque@5.3.2': {}
+
+  '@fontsource-variable/inter@5.3.2': {}
 
   '@guildofweavers/air-assembly@0.3.6':
     dependencies:
