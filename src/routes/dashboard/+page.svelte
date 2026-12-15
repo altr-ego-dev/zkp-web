@@ -2,11 +2,11 @@
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
-	import { CalendarDate, getLocalTimeZone, today } from '@internationalized/date';
+	import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import { Label } from '$lib/components/ui/label';
-	import DateOfBirthPicker from '$lib/components/ui/date-of-birth-picker/date-of-birth-picker.svelte';
+	import DateOfBirthPicker from '$lib/components/date-of-birth-picker.svelte';
 	import ProveAgeModal from '$lib/components/prove-age-modal.svelte';
 	import { apiClient } from '$lib/api/api-client';
 	import { authService } from '$lib/auth/auth.service';
@@ -19,10 +19,7 @@
 	// The layout only renders this page once the user is loaded.
 	const user = $derived(authStore.user!);
 
-	// TODO: testing default, remove before the study (start with no date selected).
-	const DEFAULT_BIRTHDATE = new CalendarDate(1989, 7, 21);
-
-	let birthdate = $state<CalendarDate | undefined>(DEFAULT_BIRTHDATE);
+	let birthdate = $state<CalendarDate | undefined>();
 	const isAdult = $derived(
 		!!birthdate && birthdate.compare(today(getLocalTimeZone()).subtract({ years: 18 })) <= 0
 	);
