@@ -11,8 +11,8 @@ declare global {
 }
 
 declare module '*?url' {
-  const url: string;
-  export default url;
+	const url: string;
+	export default url;
 }
 
 export {};

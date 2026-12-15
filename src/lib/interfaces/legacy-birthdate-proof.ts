@@ -1,5 +1,5 @@
 export interface LegacyBirthdateProof {
-  birthYear: number;
-  birthMonth: number;
-  birthDay: number;
+	birthYear: number;
+	birthMonth: number;
+	birthDay: number;
 }
